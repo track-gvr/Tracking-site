@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Global Xpress Tracking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f7fa;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input {
+      padding: 12px;
+      width: 90%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px;
+      width: 95%;
+      background: orange;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .card {
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .delivered { background: #d4edda; }
+    .transit { background: #fff3cd; }
+    .pending { background: #f8d7da; }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Track Your Shipment</h2>
+
+    <input type="text" id="tracking" placeholder="Enter Tracking Number">
+    <button onclick="track()">TRACK RESULT</button>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+const db = {
+  "GX1001": {
+    status: "In Transit",
+    location: "Douala, Cameroon",
+    delivery: "2 days"
+  },
+  "GX1002": {
+    status: "Delivered",
+    location: "Buea, Cameroon",
+    delivery: "Completed"
+  }
+};
+
+function track() {
+  let code = document.getElementById("tracking").value.trim();
+  let result = document.getElementById("result");
+
+  if(!code) {
+    result.innerHTML = "Enter a tracking number";
+    return;
+  }
+
+  let data = db[code];
+
+  if(data) {
+    let cls = data.status === "Delivered" ? "delivered" :
+              data.status === "In Transit" ? "transit" : "pending";
+
+    result.innerHTML = `
+      <div class="card ${cls}">
+        <p><b>Status:</b> ${data.status}</p>
+        <p><b>Location:</b> ${data.location}</p>
+        <p><b>Delivery:</b> ${data.delivery}</p>
+      </div>
+    `;
+  } else {
+    result.innerHTML = "Tracking number not found";
+  }
+}
+</script>
+
+</body>
+</html>
